@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.github
+.yarn/cache
+.yarn/install-state.gz
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env*
+Dockerfile
+.dockerignore
