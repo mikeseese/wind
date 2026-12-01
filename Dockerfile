@@ -1,6 +1,12 @@
 # syntax=docker/dockerfile:1
 
-FROM node:24-slim AS base
+# Pinned to an exact Node version, Debian release, and digest, so the runtime
+# only changes here and .github/workflows/runtime-check.yml can tell weekly
+# whether it is vulnerable. Bump all three together:
+#   docker buildx imagetools inspect node:<version>-bookworm-slim
+FROM node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS runtime
+
+FROM runtime AS base
 RUN corepack enable && corepack prepare yarn@4.17.1 --activate
 
 # ── Build ───────────────────────────────────────────────────────────────────
@@ -12,7 +18,7 @@ RUN yarn install --immutable
 RUN yarn build
 
 # ── Run ─────────────────────────────────────────────────────────────────────
-FROM node:24-slim AS runner
+FROM runtime AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
