@@ -4,7 +4,7 @@
 # only changes here and .github/workflows/runtime-check.yml can tell weekly
 # whether it is vulnerable. Bump all three together:
 #   docker buildx imagetools inspect node:<version>-bookworm-slim
-FROM node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS runtime
+FROM node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS runtime
 
 FROM runtime AS base
 RUN corepack enable && corepack prepare yarn@4.17.1 --activate
